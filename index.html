@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
-<title>Alison Nicole Lee · Make AI worth its tokens in gold</title>
-<meta name="description" content="I work in AI strategy and coach people through AI and career pivots. Book a free intro call or follow me on LinkedIn."/>
+<title>Alison Nicole Lee · AI career pivot coach</title>
+<meta name="description" content="I made the pivot into AI without a CS degree. I coach people making the same move. Book a free 15-minute call."/>
 <link rel="preload" as="image" href="alison.jpg"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
@@ -223,11 +223,60 @@
   }
   .sticky-cta.show{transform:none}
 
+  /* PROOF STRIP (under the hero) */
+  .proof-strip{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);background:var(--cream);padding:1.1rem 3rem}
+  .proof-list{list-style:none;max-width:1100px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem 2.25rem}
+  .proof-list li{font-size:.9rem;font-weight:500;color:var(--ink-soft);display:flex;align-items:center;gap:.5rem}
+  .proof-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .proof-list .stars{color:var(--gold);letter-spacing:.08em}
+  .proof-list li.rating-item::before{display:none}
+
+  /* IS THIS YOU */
+  .fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+  .fit-card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:1.5rem}
+  .fit-card p{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--lav-xd)}
+  .fit-close{margin-top:1.75rem;font-size:1.05rem;color:var(--ink-soft);line-height:1.7;max-width:680px}
+
+  /* CASE CARD */
+  .case-card{background:var(--lav);border-radius:14px;padding:2rem 2.25rem;margin-bottom:2.5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:center}
+  .case-label{font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-text);margin-bottom:.6rem}
+  .case-move{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.5rem,2.6vw,2rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;color:var(--lav-dark)}
+  .case-body{font-size:1rem;color:var(--ink);line-height:1.7;margin-bottom:1rem}
+  .case-card .quote-text{font-size:1.05rem}
+  .quote-grid-3{grid-template-columns:repeat(3,1fr)}
+
+  /* HOW IT WORKS */
+  .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem;counter-reset:step}
+  .step{counter-increment:step;border-top:2px solid var(--gold);padding-top:1rem}
+  .step::before{content:counter(step);font-family:'Playfair Display',Georgia,serif;font-size:1.6rem;font-weight:800;color:var(--lav-dark);display:block;margin-bottom:.35rem}
+  .step h3{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:700;margin-bottom:.35rem}
+  .step p{font-size:.95rem;color:var(--ink-soft);line-height:1.6}
+  .offer-grid-2{grid-template-columns:repeat(2,1fr);max-width:900px}
+  .offer-tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+
+  /* WHY ME */
+  .why-list{list-style:none;display:grid;gap:.85rem;margin-bottom:2rem}
+  .why-list li{display:grid;grid-template-columns:7.5rem 1fr;gap:1rem;align-items:baseline;padding-bottom:.85rem;border-bottom:1px solid var(--rule)}
+  .why-yr{font-family:'Playfair Display',Georgia,serif;font-weight:700;color:var(--lav-dark)}
+  .why-list p{font-size:.98rem;color:var(--ink-soft);line-height:1.65}
+  .why-list strong{color:var(--ink);font-weight:600}
+
+  /* FAQ */
+  .faq .inner{max-width:820px}
+  .faq details{border-bottom:1px solid var(--rule);padding:1.1rem 0}
+  .faq summary{cursor:pointer;list-style:none;font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:700;display:flex;justify-content:space-between;gap:1rem;min-height:44px;align-items:center}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';color:var(--lav-dark);font-family:'Jost',sans-serif;font-weight:400;font-size:1.5rem}
+  .faq details[open] summary::after{content:'\2212'}
+  .faq details p{font-size:1rem;color:var(--ink-soft);line-height:1.7;margin-top:.5rem;max-width:680px}
+
   /* RESPONSIVE */
   @media(max-width:1000px){
     .receipt-grid{grid-template-columns:1fr;gap:1.75rem}
     .offer-grid{grid-template-columns:1fr;max-width:600px}
-    .quote-grid{grid-template-columns:1fr}
+    .quote-grid,.quote-grid-3{grid-template-columns:1fr}
+    .fit-grid,.steps{grid-template-columns:1fr}
+    .case-card{grid-template-columns:1fr;gap:1.25rem}
   }
   @media(max-width:900px){
     .site-header{padding:.5rem 1rem}
@@ -236,15 +285,14 @@
     .hero-photo-sm{display:block;width:76px;height:76px;margin-bottom:1rem;border-width:3px;box-shadow:0 0 0 6px rgba(175,169,236,.4)}
     .hero-text-col{padding:1.5rem 1rem 2rem}
     .hero-eyebrow{margin-bottom:.6rem}
-    .hero-h1{font-size:clamp(2.25rem,10vw,3rem);margin-bottom:.9rem}
+    .hero-h1{font-size:clamp(2.1rem,9vw,3rem);margin-bottom:.9rem}
     .hero-desc{font-size:1rem;line-height:1.55;margin-bottom:1.1rem}
-    .hero .cta-row{gap:.25rem 1.25rem}
+    .proof-strip{padding:1rem}
+    .proof-list{justify-content:flex-start;flex-direction:column;gap:.4rem}
     .section{padding:3.5rem 1rem}
-    .pov{padding:3.5rem 1rem}
-    .about .inner{grid-template-columns:1fr;gap:1rem}
-    .about-title{font-size:2rem}
+    .case-card{padding:1.5rem 1.25rem}
+    .why-list li{grid-template-columns:1fr;gap:.2rem}
     .coach-book{padding:1.75rem 1.25rem}
-    .path-close{padding:1.5rem 1.25rem}
     .footer{padding:2.5rem 1rem calc(5rem + env(safe-area-inset-bottom))}
     .sticky-cta{display:flex}
   }
@@ -253,13 +301,16 @@
     .header-cta{padding:.5rem 1rem}
   }
 </style>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
+
+<!-- All booking links use the Leland referral link so site leads are tagged as Alison's own (5% fee instead of 20%). -->
 
 <!-- HEADER -->
 <header class="site-header">
   <a class="header-name" href="/">Alison Nicole Lee</a>
-  <a class="btn-primary header-cta" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a call</a>
+  <a class="btn-primary header-cta" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free call</a>
 </header>
 
 <main>
@@ -271,196 +322,152 @@
   </div>
   <div class="hero-text-col">
     <div class="photo-frame hero-photo-sm"><img src="alison.jpg" alt="" width="76" height="76"/></div>
-    <div class="hero-eyebrow">Strategist · Builder · Coach</div>
-    <p class="hero-framer">AI put a price on every task</p>
-    <h1 class="hero-h1">Make AI worth its <span class="gold">tokens in gold</span></h1>
-    <p class="hero-desc">I work in AI strategy and coach people through AI and career pivots. I taught myself AI (I'm not technical, and I only made it through Comp Sci 101), so I explain it like someone starting from zero.</p>
+    <div class="hero-eyebrow">AI career pivot coach</div>
+    <h1 class="hero-h1">I made the pivot into AI. <span class="gold">I'll help you make yours.</span></h1>
+    <p class="hero-desc">P&amp;G sales to BCG to AI, with no CS degree.</p>
     <div class="cta-row">
-      <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a free intro call</a>
-      <a class="btn-link" href="https://www.linkedin.com/in/alison-lee/" target="_blank" rel="noopener">Follow me on LinkedIn &rarr;</a>
+      <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
     </div>
     <p class="cta-note">Free, 15 minutes, no prep needed.</p>
   </div>
 </section>
 
-<!-- RECEIPTS -->
-<section class="section receipts reveal" id="receipts">
+<!-- PROOF STRIP -->
+<section class="proof-strip" aria-label="Credentials">
+  <ul class="proof-list">
+    <li class="rating-item"><span class="stars" aria-hidden="true">★★★★★</span> 5.0 from 6 reviews on Leland</li>
+    <li>Ex-BCG Applied AI Lead</li>
+    <li>Founding AI strategist at Scribe</li>
+    <li>Taught &ldquo;Train AI to work for you&rdquo; for NextUp</li>
+  </ul>
+</section>
+
+<!-- IS THIS YOU -->
+<section class="section reveal" id="fit">
   <div class="inner">
-    <h2 class="section-title">Receipts</h2>
-    <div class="receipt-grid">
-      <div class="receipt">
-        <div class="receipt-num">~500 cases a year</div>
-        <p class="receipt-text">An agent I built in an 8-week sprint at BCG. It's now required on every case in the practice area, with backing from the Vice Chair and the Chief Product Officer.</p>
+    <h2 class="section-title">Is this you?</h2>
+    <div class="fit-grid">
+      <div class="fit-card"><p>You're good at your job, and you can see AI changing it.</p></div>
+      <div class="fit-card"><p>You've looked at AI roles and can't tell which one fits your background.</p></div>
+      <div class="fit-card"><p>You don't code, and you assume that rules you out.</p></div>
+    </div>
+    <p class="fit-close">It doesn't. Most of the work in AI right now is figuring out where it fits and getting it to ship. If you've done hard things in sales, consulting, ops, or strategy, you already have more of the background than you think. We'll figure out which role, then how to get it.</p>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="section testimonials reveal" id="results">
+  <div class="inner">
+    <h2 class="section-title">Results</h2>
+    <!-- Jason's card: confirm his OK before merging. -->
+    <div class="case-card">
+      <div>
+        <div class="case-label">Client outcome</div>
+        <p class="case-move">Data Analyst &rarr; Data Engineer</p>
       </div>
-      <div class="receipt">
-        <div class="receipt-num">$30M &rarr; $40M in sales</div>
-        <p class="receipt-text">Grew five P&amp;G category portfolios, all above target. Won a few category awards along the way.</p>
+      <div>
+        <p class="case-body">Jason wanted a more technical role. We started with what he actually wanted and worked backward to the story and the search. He started as a full-time Data Engineer in 2026.</p>
+        <figure class="quote-card"><blockquote class="quote-text">&ldquo;She didn't just reformat it. She asked what I actually wanted, then worked backward from there.&rdquo;</blockquote><figcaption class="quote-who">Jason B.</figcaption></figure>
       </div>
-      <div class="receipt">
-        <div class="receipt-num">Project Leader</div>
-        <p class="receipt-text">Went from Consultant to Applied AI Lead to Project Leader at BCG.</p>
-      </div>
+    </div>
+    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">5.0 from 6 reviews on Leland</a></p>
+    <div class="quote-grid">
+      <figure class="quote-card"><blockquote class="quote-text">&ldquo;She very quickly understood my personal situation and aspirations as well as career planning traps that can commonly happen from operating from FOMO rather than intentional design.&rdquo;</blockquote><figcaption class="quote-who">Rishi S.</figcaption></figure>
+      <!-- Check exact wording against the Leland review before merging. -->
+      <figure class="quote-card"><blockquote class="quote-text">&ldquo;Direct and practical, yet&hellip; personal and warm.&rdquo;</blockquote><figcaption class="quote-who">Yannick R.</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- POINT OF VIEW -->
-<section class="pov reveal">
-  <div class="pov-inner">
-    <p class="pov-quote">&ldquo;The gap isn't between people who use AI and people who don't. It's between people who <strong>know what to ask</strong> and people who are just <strong>wasting tokens</strong>.&rdquo;</p>
-    <div class="pov-attr">Alison Nicole Lee</div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section class="section about on-dark reveal" id="about">
+<!-- HOW IT WORKS -->
+<section class="section receipts reveal" id="coaching">
   <div class="inner">
-    <h2 class="about-title">Hi, I'm Alison.</h2>
-    <div>
-      <p class="about-bio">I'm the founding AI Transformation Strategist at Scribe. I help executives and ops owners turn an AI mandate into measurable results: where to start, what to automate, and how to prove it's working.</p>
-      <p class="about-bio">I started tinkering in Claude Code after a friend showed me what he'd made, and I haven't stopped building since.</p>
-      <p class="about-bio">I vibe-code small apps on the side because I love seeing what I can create with AI. And I write about what I learn so others can follow along (and maybe save themselves some time).</p>
-      <div class="cta-row">
-        <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a free intro call</a>
-        <a class="btn-link" href="https://www.linkedin.com/in/alison-lee/" target="_blank" rel="noopener">Follow me on LinkedIn &rarr;</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- WRITING: hidden until Nov 3. Relaunch as "Tokens in Gold" with Handoffs (Oct 15), Road to ROI (Oct 20), and the Nov 3 post. -->
-
-<!-- WORK WITH ME -->
-<section class="section reveal" id="coaching">
-  <div class="inner">
-    <h2 class="section-title">Work with me</h2>
-    <p class="coach-intro">I coach people through AI and career pivots. My style is direct and practical. We start with what you actually want and work backward from there.</p>
-    <div class="offer-grid">
+    <h2 class="section-title">How it works</h2>
+    <ol class="steps">
+      <li class="step"><h3>Free 15-min call</h3><p>Tell me where you are and where you want to be. I'll tell you honestly whether I can help.</p></li>
+      <li class="step"><h3>AI Pivot Strategy Session</h3><p>One 90-minute session to pick your target role and map how to get there.</p></li>
+      <li class="step"><h3>AI Pivot Sprint</h3><p>Six weeks to go from a plan to interview-ready.</p></li>
+    </ol>
+    <div class="offer-grid offer-grid-2">
       <article class="offer-card">
-        <div class="offer-top"><h3 class="offer-name">Custom AI Office Hours</h3><span class="offer-price">$150</span></div>
-        <p class="offer-hours">1 hour, live</p>
-        <p class="offer-brief">For when you have a specific AI problem or use case and want to see some progress: a first app, a workflow that keeps breaking, token usage that's too high, or tools you can't choose between. 1:1, for you and your own work.</p>
+        <span class="offer-tag">Start here</span>
+        <div class="offer-top"><h3 class="offer-name">AI Pivot Strategy Session</h3><span class="offer-price">$225</span></div>
+        <p class="offer-hours">90 minutes, live + written</p>
+        <p class="offer-brief">For when you know you want to move into AI but can't tell which role fits, or whether your background counts.</p>
         <div class="offer-label">You'll leave with</div>
         <ul class="offer-list">
-          <li>Your actual problem worked on, live</li>
-          <li>A one-page summary within 48 hours: what we fixed and your next three moves</li>
-        </ul>
-        <a class="btn-primary" href="https://www.joinleland.com/alison-lee/p/build-your-first-ai-app-or-workflow-without-an-engineering-background" target="_blank" rel="noopener">Book Office Hours</a>
-      </article>
-      <article class="offer-card">
-        <div class="offer-top"><h3 class="offer-name">Pivot Clarity Session</h3><span class="offer-price">$225</span></div>
-        <p class="offer-hours">1.5 hours, live + written</p>
-        <p class="offer-brief">For when something about your career feels off and you can't name what, or you keep going in circles between two or three options.</p>
-        <div class="offer-label">You'll leave with</div>
-        <ul class="offer-list">
-          <li>Your Values Inventory results</li>
-          <li>A one-page pivot map: what you want, two or three real paths, and the tradeoffs</li>
+          <li>Which AI roles fit your background, and why</li>
+          <li>A one-page pivot map: two or three real paths and the tradeoffs</li>
           <li>Your next three moves, with dates</li>
           <li>A check-in two weeks later</li>
         </ul>
-        <!-- TODO: swap in this offer's own Leland link -->
-        <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a Clarity Session</a>
+        <!-- TODO: swap in this offer's own Leland referral link once renamed on Leland -->
+        <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a Strategy Session</a>
       </article>
       <article class="offer-card">
-        <div class="offer-top"><h3 class="offer-name">Pivot Sprint</h3><span class="offer-price">$600</span></div>
+        <span class="offer-tag">Go all in</span>
+        <div class="offer-top"><h3 class="offer-name">AI Pivot Sprint</h3><span class="offer-price">$600</span></div>
         <p class="offer-hours">4 hours over 6 weeks, live + async</p>
-        <p class="offer-brief">For when you've decided to make a move and want to go from &ldquo;I think I want out&rdquo; to interview-ready.</p>
+        <p class="offer-brief">For when you've picked your AI target and want to go from &ldquo;I think I want in&rdquo; to interview-ready.</p>
         <div class="offer-label">You'll leave with</div>
         <ul class="offer-list">
-          <li>A clear direction and a target list</li>
+          <li>A clear target role and company list</li>
           <li>Your r&eacute;sum&eacute; and LinkedIn rewritten for the move</li>
           <li>Outreach templates, a company tracker, and how to use AI in your search</li>
           <li>Your pivot story, practiced out loud</li>
         </ul>
-        <!-- TODO: swap in this offer's own Leland link -->
-        <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a Sprint</a>
+        <!-- TODO: swap in this offer's own Leland referral link once renamed on Leland -->
+        <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a Sprint</a>
       </article>
     </div>
     <div class="coach-book on-dark">
       <div>
         <h3>Not sure which one fits?</h3>
-        <p>Book a free intro call and we'll figure it out.</p>
+        <p>Start with the free call and we'll figure it out.</p>
       </div>
-      <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a free intro call</a>
+      <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
     </div>
   </div>
 </section>
 
-<!-- TESTIMONIALS -->
-<section class="section testimonials reveal">
-  <div class="inner">
-    <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">5.0 from 6 reviews on Leland</a></p>
-    <div class="quote-grid">
-      <figure class="quote-card"><blockquote class="quote-text">&ldquo;She didn't just reformat it. She asked what I actually wanted, then worked backward from there.&rdquo;</blockquote><figcaption class="quote-who">Jason B.</figcaption></figure>
-      <figure class="quote-card"><blockquote class="quote-text">&ldquo;She very quickly understood my personal situation and aspirations as well as career planning traps that can commonly happen from operating from FOMO rather than intentional design.&rdquo;</blockquote><figcaption class="quote-who">Rishi S.</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- THE PATH -->
-<section class="section path reveal" id="path">
-  <div class="inner">
-    <h2 class="section-title">The path</h2>
-    <p class="path-intro">Sales to business school to consulting to AI. And the doors that someone opened for me along the way.</p>
-    <ol class="path-list">
-      <li class="path-card">
-        <h3 class="path-head"><span class="yr">2018</span> · P&amp;G</h3>
-        <p class="path-text">I wanted to learn sales, because every business runs on it. (It was also the first stock my grandmother ever bought.) I built an Excel tool that automated a daily task from half-a-day to minutes, and fifty people ended up using it. I didn't call it building yet.</p>
-      </li>
-      <li class="path-card">
-        <h3 class="path-head"><span class="yr">2022</span> · Wharton</h3>
-        <p class="path-text">I wanted more than my slice of CPG.</p>
-        <p class="path-door">Door: my managers, who wrote my recommendations.</p>
-      </li>
-      <li class="path-card">
-        <h3 class="path-head"><span class="yr">2024</span> · BCG</h3>
-        <p class="path-text">I wanted to see more industries. Consulting taught me how to break a problem down and hold my own in the rooms where the big decisions get made.</p>
-        <p class="path-door">Door: my classmates, who prepped me for every case.</p>
-      </li>
-      <li class="path-card">
-        <h3 class="path-head"><span class="yr">2026</span> · Sideways into AI</h3>
-        <p class="path-text">A friend showed me an app he'd built with Claude Code. I signed up that day and built my first one on the side. When I showed it to a colleague at BCG, he said, &ldquo;you know I do this at BCG, right?&rdquo; I had no idea that was an option. I joined Applied AI, shipped an agent that's now deployed across ~500 cases a year, and made Project Leader.</p>
-        <p class="path-door">Doors: my friend, my colleague, and my employer.</p>
-      </li>
-      <li class="path-card">
-        <h3 class="path-head"><span class="yr">2026</span> · Scribe</h3>
-        <p class="path-text">I posted about becoming Applied AI Lead and startups started reaching out. I left consulting because I wanted to work at an AI-native company, close to the frontier, with real impact.</p>
-        <p class="path-door">Door: I opened this one myself - I posted my work, and a recruiter found me.</p>
-      </li>
-    </ol>
-    <div class="path-close">
-      <p>So many of these doors were opened by other people. Now I try to hold them open for others.</p>
-      <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a free intro call</a>
-    </div>
-  </div>
-</section>
-
-<!-- NOW: update the month when this changes. After Oct 30, replace or remove the Teaching line. -->
-<section class="section now reveal" id="now">
-  <div class="inner">
-    <div class="now-header">
-      <h2 class="section-title">Now</h2>
-      <span class="now-date">October 2026</span>
-    </div>
-    <ul class="now-list">
-      <li><strong>Working</strong> - Scribe. Helping executives turn an AI mandate into results.</li>
-      <li><strong>Writing</strong> - Tokens in Gold, on LinkedIn. What happens after the AI mandate.</li>
-      <li><strong>Teaching</strong> - &ldquo;Train AI to work for you,&rdquo; a virtual session with NextUp SoCal on Oct 30 (<a href="https://lnkd.in/gjGGx9u7" target="_blank" rel="noopener">register here</a>)</li>
-      <li><strong>Asking</strong> - How can I be the most efficient with my time and tokens?</li>
+<!-- WHY ME (keeps #path and #about so old links still land here) -->
+<section class="section reveal" id="path">
+  <span id="about"></span>
+  <div class="inner" style="max-width:900px">
+    <h2 class="section-title">Why me: I've made this move four times</h2>
+    <ul class="why-list">
+      <li><span class="why-yr">2018 · P&amp;G</span><p>Started in sales. Grew five category portfolios from <strong>$30M to $40M</strong>, and built an Excel tool fifty people ended up using.</p></li>
+      <li><span class="why-yr">2022 · Wharton</span><p>MBA, to get out of my slice of CPG.</p></li>
+      <li><span class="why-yr">2024 · BCG</span><p>Consulting, where I learned to break down any problem.</p></li>
+      <li><span class="why-yr">2026 · Into AI</span><p>Taught myself Claude Code on the side, joined BCG's Applied AI team, and built an agent now used on <strong>~500 cases a year</strong>. Promoted to Project Leader.</p></li>
+      <li><span class="why-yr">2026 · Scribe</span><p>A recruiter found me through my LinkedIn posts. Now I'm the founding AI Transformation Strategist at an AI-native company.</p></li>
     </ul>
+    <div class="path-close">
+      <p>I did it without a CS degree, and with a lot of people opening doors for me. Now I hold them open for others.</p>
+      <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section faq reveal" id="faq">
+  <div class="inner">
+    <h2 class="section-title">Questions</h2>
+    <details><summary>Do I need to be technical?</summary><p>No. I'm not. Most AI roles need people who understand the business and can get things shipped. If you want to build, I'll show you how to start in the tools you already use.</p></details>
+    <details><summary>Is this for my company or team?</summary><p>No. This is 1:1 coaching for individuals managing their own careers. I don't consult for companies.</p></details>
+    <details><summary>What happens on the free call?</summary><p>Fifteen minutes. You tell me where you are and what you want. I'll tell you honestly whether I can help and which option fits. No pitch if it's not a fit.</p></details>
+    <details><summary>Why book through Leland?</summary><p>Leland handles scheduling and payment, and it's where my reviews live.</p></details>
   </div>
 </section>
 
 <!-- FINAL CTA -->
 <section class="section final on-dark reveal" id="final-cta">
   <div class="inner">
-    <h2 class="section-title">Want to talk?</h2>
-    <p class="lead">Book a free intro call, or follow along on LinkedIn while I figure this out in public.</p>
+    <h2 class="section-title">Ready to figure out your move?</h2>
+    <p class="lead">Fifteen minutes, free. You'll leave knowing whether I can help and what to do next either way.</p>
     <div class="cta-row">
-      <a class="btn-primary" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener">Book a free intro call</a>
-      <a class="btn-link" href="https://www.linkedin.com/in/alison-lee/" target="_blank" rel="noopener">Follow me on LinkedIn &rarr;</a>
+      <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
     </div>
-    <p class="cta-note">Free, 15 minutes, no prep needed.</p>
   </div>
 </section>
 
@@ -468,7 +475,6 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  <p class="footer-tagline">Make AI worth its tokens in gold.</p>
   <div class="footer-links">
     <a href="mailto:lee.alisonnicole@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/alison-lee/" target="_blank" rel="noopener">LinkedIn</a>
@@ -478,7 +484,7 @@
 </footer>
 
 <!-- Sticky CTA: shows once the hero scrolls away, hides at the final CTA -->
-<a class="sticky-cta" id="sticky-cta" href="https://www.joinleland.com/alison-lee" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Book a free intro call</a>
+<a class="sticky-cta" id="sticky-cta" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">Book a free 15-min call</a>
 
 <script>
   (function(){
