@@ -102,7 +102,7 @@
   }
   .hero-h1{
     font-family:'Playfair Display',Georgia,serif;
-    font-size:clamp(2.4rem,4.4vw,4.2rem);
+    font-size:clamp(2.2rem,4vw,3.5rem);
     font-weight:900;line-height:1.05;letter-spacing:-.03em;
     margin-bottom:1.25rem;
   }
@@ -331,6 +331,24 @@
   .nope svg{flex:none;width:30px;height:30px;stroke:var(--gold);stroke-width:3;stroke-linecap:round}
   .nope p{margin-top:1.5rem;font-size:1.1rem;line-height:1.6;color:var(--lav-mid)}
 
+  /* LAVENDER BACKDROP behind the hero card */
+  .hero-bg{
+    position:relative;overflow:hidden;padding:2.25rem 3rem 2.5rem;
+    background:
+      radial-gradient(42% 60% at 4% 22%,#8378E6 0%,rgba(131,120,230,0) 100%),
+      radial-gradient(38% 55% at 97% 12%,#7A6EE0 0%,rgba(122,110,224,0) 100%),
+      radial-gradient(45% 50% at 100% 92%,#C3B7F7 0%,rgba(195,183,247,0) 100%),
+      radial-gradient(40% 45% at 0% 100%,#EFEBFF 0%,rgba(239,235,255,0) 100%),
+      #CFC8F6;
+  }
+  .hero-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .12 0 0 0 0 .36 0 0 0 .55 -.12'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");opacity:.3;pointer-events:none}
+  .hero-card{position:relative;max-width:1200px;margin:0 auto;background:var(--bg);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(42,31,92,.45)}
+  .hero-card .proof-strip{border-bottom:0}
+  .final.hero-bg{color:var(--ink);padding:4rem 3rem}
+  .final.hero-bg .hero-card{max-width:860px;padding:4rem 2.5rem}
+  .final.hero-bg .section-title{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.12}
+  .final.hero-bg p.lead{color:var(--ink-soft);max-width:520px;margin-left:auto;margin-right:auto}
+
   /* RESPONSIVE */
   @media(max-width:1000px){
     .receipt-grid{grid-template-columns:1fr;gap:1.75rem}
@@ -346,11 +364,15 @@
     .site-header nav{order:3;flex:1 0 100%;overflow-x:auto;margin:0 -1rem;padding:0 .4rem;scrollbar-width:none}
     section[id]{scroll-margin-top:112px}
     .hero{grid-template-columns:1fr}
+    .hero-bg{padding:1rem .75rem 1.25rem}
+    .hero-card{border-radius:20px}
+    .final.hero-bg{padding:2rem .75rem}
+    .final.hero-bg .hero-card{padding:3rem 1.25rem}
     .hero-photo-col{display:none}
     .hero-photo-sm{display:block;width:76px;height:76px;margin-bottom:1rem;border-width:3px;box-shadow:0 0 0 6px rgba(175,169,236,.4)}
     .hero-text-col{padding:1.5rem 1rem 2rem}
     .hero-eyebrow{margin-bottom:.6rem}
-    .hero-h1{font-size:clamp(2.1rem,9vw,3rem);margin-bottom:.9rem}
+    .hero-h1{font-size:clamp(1.7rem,8.1vw,3rem);margin-bottom:.9rem}
     .hero-desc{font-size:1rem;line-height:1.55;margin-bottom:1.1rem}
     .proof-strip{padding:1rem}
     .proof-list{justify-content:flex-start;flex-direction:column;gap:.4rem}
@@ -388,6 +410,7 @@
 <main>
 
 <!-- HERO -->
+<div class="hero-bg"><div class="hero-card">
 <section class="hero" id="top">
   <div class="hero-photo-col">
     <div class="photo-frame"><img src="alison.jpg" alt="Alison Nicole Lee" width="220" height="220"/></div>
@@ -412,6 +435,7 @@
     <li>Founding AI strategist at Scribe</li>
   </ul>
 </section>
+</div></div>
 
 <!-- RESULTS -->
 <section class="section reveal" id="results">
@@ -572,8 +596,8 @@
 </section>
 
 <!-- FINAL CTA -->
-<section class="section final on-dark reveal" id="final-cta">
-  <div class="inner">
+<section class="section final hero-bg reveal" id="final-cta">
+  <div class="hero-card">
     <h2 class="section-title">Ready to figure out your move?</h2>
     <p class="lead">Fifteen minutes, free. You'll leave knowing whether I can help and what to do next either way.</p>
     <div class="cta-row">
