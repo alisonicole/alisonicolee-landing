@@ -246,6 +246,22 @@
   .case-card .quote-text{font-size:1.05rem}
   .quote-grid-3{grid-template-columns:repeat(3,1fr)}
 
+  /* TEARDOWN TEASER */
+  .ts{display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:center;background:var(--lav-dark);color:#fff;border-radius:14px;padding:2.25rem;margin-bottom:2.5rem;overflow:hidden}
+  .ts .case-label{color:#E7CF93}.ts .case-move{color:#fff;margin-bottom:1rem}
+  .ts p.t{line-height:1.65;color:rgba(255,255,255,.9);margin-bottom:1.25rem}
+  .ts .btn-primary{background:#fff;color:var(--lav-dark)}
+  .ts *{min-width:0}
+  .ts mark{color:var(--ink);padding:.12em .28em;border-radius:4px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+  .ts .r{background:#EBD394}.ts .m{background:#CBC5F4}.ts .h{background:var(--lav-dark);color:#fff}
+  .mini{display:grid;gap:.9rem;color:var(--ink)}
+  .mini>div{background:#fff;border-radius:10px;padding:1rem 1.15rem;line-height:1.6}
+  .mini .x{color:#6a6585;width:82%;transform:rotate(-1deg)}
+  .mini .q{justify-self:center;background:var(--gold);font-weight:600;border-radius:100px;padding:.45rem 1.1rem .45rem .5rem;display:flex;gap:.6rem;align-items:center;margin:-1.3rem 0;z-index:1}
+  .mini .q img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+  .mini .y{font-weight:500;line-height:1.8;transform:rotate(.6deg);padding-top:1.3rem;padding-bottom:1.1rem}
+  .mini .x{padding-bottom:1.5rem}
+
   /* HOW IT WORKS */
   .steps{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:2.5rem;counter-reset:step}
   .step{counter-increment:step;border-top:2px solid var(--gold);padding-top:1rem}
@@ -278,6 +294,7 @@
     .quote-grid,.quote-grid-3{grid-template-columns:1fr}
     .fit-grid,.steps{grid-template-columns:1fr}
     .case-card{grid-template-columns:1fr;gap:1.25rem}
+    .ts{grid-template-columns:1fr;gap:1.75rem}
   }
   @media(max-width:900px){
     .site-header{padding:.5rem 1rem}
@@ -292,6 +309,8 @@
     .proof-list{justify-content:flex-start;flex-direction:column;gap:.4rem}
     .section{padding:3.5rem 1rem}
     .case-card{padding:1.5rem 1.25rem}
+    .ts{padding:1.5rem 1.15rem}
+    .mini .x{width:100%}
     .why-list li{grid-template-columns:1fr;gap:.2rem}
     .coach-book{padding:1.75rem 1.25rem}
     .footer{padding:2.5rem 1rem calc(5rem + env(safe-area-inset-bottom))}
@@ -371,6 +390,13 @@
         <figure class="quote-card"><blockquote class="quote-text">&ldquo;She didn't just reformat [my r&eacute;sum&eacute;]. She asked what I actually wanted, then worked backward from there. I walked out of our sessions knowing exactly what I'd say and why.&rdquo;</blockquote><figcaption class="quote-who">Jason B.</figcaption></figure>
       </div>
     </div>
+    <!-- Teaser for /teardown -->
+    <div class="ts"><div><div class="case-label">Résumé teardown</div><p class="case-move">She didn't need new experience. She needed better questions.</p>
+      <p class="t">A seven-figure win was sitting in her third bullet. A few questions later, it was the first thing you read.</p>
+      <a class="btn-primary" href="/teardown">See the teardown</a></div>
+      <div class="mini"><div class="x">Ran an A/B test on [...]; leadership approved expansion...</div>
+      <div class="q"><img src="alison.jpg" alt=""/>What exactly did you do?</div>
+      <div class="y"><mark class="r">Identified seven-figure annual savings</mark> <mark class="m">through A/B testing</mark> <mark class="h">by analyzing customer feedback, designing the experiment...</mark></div></div></div>
     <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">5.0 from 6 reviews on Leland</a></p>
     <p class="rating-sub">5.0 for knowledge, value, responsiveness, and supportiveness</p>
     <div class="quote-grid">
