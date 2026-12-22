@@ -170,7 +170,7 @@
   .rating .stars{color:var(--gold);letter-spacing:.1em;margin-right:.4rem}
   .quote-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
   .quote-card{border-left:2px solid var(--gold);padding:.25rem 0 .25rem 1.25rem}
-  .quote-text{font-family:'Playfair Display',Georgia,serif;font-style:italic;font-size:1.08rem;line-height:1.6;color:var(--lav-xd)}
+  .quote-text{font-family:'Playfair Display',Georgia,serif;font-size:1.08rem;line-height:1.6;color:var(--lav-xd)}
   .quote-who{margin-top:.75rem;font-size:.82rem;font-weight:600;letter-spacing:.06em;color:var(--ink-soft)}
 
   /* THE PATH */
@@ -232,11 +232,6 @@
   .proof-list .stars{color:var(--gold);letter-spacing:.08em}
   .proof-list li.rating-item::before{display:none}
 
-  /* IS THIS YOU */
-  .fit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
-  .fit-card{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:1.5rem}
-  .fit-card p{font-family:'Playfair Display',Georgia,serif;font-size:1.15rem;font-weight:700;line-height:1.4;color:var(--lav-xd)}
-  .fit-close{margin-top:1.75rem;font-size:1.05rem;color:var(--ink-soft);line-height:1.7;max-width:680px}
 
   /* CASE CARD */
   .case-card{background:var(--lav);border-radius:14px;padding:2rem 2.25rem;margin-bottom:2.5rem;display:grid;grid-template-columns:1fr 1.4fr;gap:2.5rem;align-items:center}
@@ -287,17 +282,69 @@
   .faq details[open] summary::after{content:'\2212'}
   .faq details p{font-size:1rem;color:var(--ink-soft);line-height:1.7;margin-top:.5rem;max-width:680px}
 
+  /* SECTION NAV: follows you down the page */
+  .nav{display:flex;gap:.25rem;list-style:none}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;font-size:.95rem;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--lav-dark)}
+  .nav a.on{color:var(--lav-dark);font-weight:600;border-color:var(--gold)}
+
+  /* ROTATING ROLE */
+  .role-line{display:block;color:var(--lav-dark);font-size:.82em;font-weight:400;font-style:italic;line-height:1.2;margin-top:.12em;white-space:nowrap}
+  .role-line b{font-weight:700;display:inline-block}
+  .role-line b.in{animation:rolein .45s cubic-bezier(.2,.8,.2,1)}
+  @keyframes rolein{from{opacity:0;transform:translateY(.45em)}}
+  .pause{background:none;border:0;color:var(--ink-soft);font:500 .88rem 'Jost',sans-serif;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+
+  /* YOU MIGHT BE */
+  .might{background:var(--lav)}
+  .mb{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+  .mb-card{background:#fff;border-radius:14px;overflow:hidden;display:grid;grid-template-rows:auto 1fr;box-shadow:0 18px 40px -22px rgba(42,31,92,.45)}
+  .mb-top{padding:1.75rem 1.75rem 1.5rem}
+  .mb-top small{font-size:.95rem;color:var(--ink-soft)}
+  .mb-top h3{font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.9rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:.1rem 0 .6rem}
+  .mb-top p{color:var(--ink-soft);line-height:1.6}
+  .mb-bot{background:var(--lav-dark);color:#fff;padding:1.4rem 1.75rem 1.6rem}
+  .mb-bot>p{font-size:.95rem;color:#E7CF93;font-weight:600;margin-bottom:.7rem}
+  .mb-bot ul{list-style:none;display:grid;gap:.7rem}
+  .mb-bot li{line-height:1.45;color:rgba(255,255,255,.88);font-size:.98rem}
+  .mb-bot strong{display:block;font-family:'Playfair Display',Georgia,serif;font-size:1.2rem;color:#fff}
+
+  /* HEARD IN SESSIONS */
+  .heard{margin-top:3rem}
+  .heard h3{font-family:'Playfair Display',Georgia,serif;font-size:1.35rem;font-weight:700;margin-bottom:1.25rem}
+  .hs{display:grid;grid-template-columns:repeat(6,1fr);gap:1.1rem}
+  .hq{grid-column:span 2;border-radius:20px 20px 20px 4px;padding:1.2rem 1.35rem;background:var(--lav);font-size:1.08rem;font-weight:500;line-height:1.5;color:var(--lav-xd)}
+  .hq.w{grid-column:span 3}.hq.d{background:var(--lav-dark);color:#fff}.hq.g{background:#F1E2B8;color:var(--ink)}
+  .hq cite{display:block;font-style:normal;font-weight:400;font-size:.88rem;margin-top:.55rem;opacity:.85}
+  .hs-note{font-size:.88rem;color:var(--ink-soft);margin-top:1rem}
+
+  /* BUTTON THAT REPEATS DOWN THE PAGE */
+  .flow{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem;margin-top:2.5rem}
+  .flow span{color:var(--ink-soft);font-size:.98rem}
+
+  /* NOT FOR YOU */
+  .nope{background:var(--ink);color:#fff}
+  .nope .section-title{font-size:clamp(1.9rem,3.6vw,2.6rem)}
+  .nope ul{list-style:none}
+  .nope li{display:flex;gap:1.1rem;align-items:center;font-family:'Playfair Display',Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.3;padding:1.15rem 0;border-top:1px solid rgba(255,255,255,.18)}
+  .nope svg{flex:none;width:30px;height:30px;stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+  .nope p{margin-top:1.5rem;font-size:1.1rem;line-height:1.6;color:var(--lav-mid)}
+
   /* RESPONSIVE */
   @media(max-width:1000px){
     .receipt-grid{grid-template-columns:1fr;gap:1.75rem}
     .offer-grid{grid-template-columns:1fr;max-width:600px}
     .quote-grid,.quote-grid-3{grid-template-columns:1fr}
-    .fit-grid,.steps{grid-template-columns:1fr}
+    .mb{grid-template-columns:1fr}
+    .hq,.hq.w{grid-column:span 3}
     .case-card{grid-template-columns:1fr;gap:1.25rem}
     .ts{grid-template-columns:1fr;gap:1.75rem}
   }
   @media(max-width:900px){
-    .site-header{padding:.5rem 1rem}
+    .site-header{padding:.5rem 1rem 0;flex-wrap:wrap;gap:0 1rem}
+    .site-header nav{order:3;flex:1 0 100%;overflow-x:auto;margin:0 -1rem;padding:0 .4rem;scrollbar-width:none}
+    section[id]{scroll-margin-top:112px}
     .hero{grid-template-columns:1fr}
     .hero-photo-col{display:none}
     .hero-photo-sm{display:block;width:76px;height:76px;margin-bottom:1rem;border-width:3px;box-shadow:0 0 0 6px rgba(175,169,236,.4)}
@@ -316,6 +363,8 @@
     .footer{padding:2.5rem 1rem calc(5rem + env(safe-area-inset-bottom))}
     .sticky-cta{display:flex}
   }
+  @media(max-width:600px){.hq,.hq.w{grid-column:1/-1}.mb-top,.mb-bot{padding-left:1.25rem;padding-right:1.25rem}.role-line{font-size:.72em}}
+  @media(prefers-reduced-motion:reduce){.role-line b.in{animation:none}}
   @media(max-width:360px){
     .header-name{font-size:1rem}
     .header-cta{padding:.5rem 1rem}
@@ -330,6 +379,9 @@
 <!-- HEADER -->
 <header class="site-header">
   <a class="header-name" href="/">Alison Nicole Lee</a>
+  <nav aria-label="Sections"><ul class="nav" id="nav">
+    <li><a href="#results">Results</a></li><li><a href="#might">Who it's for</a></li><li><a href="#coaching">How it works</a></li><li><a href="#path">Why me</a></li><li><a href="#faq">FAQs</a></li>
+  </ul></nav>
   <a class="btn-primary header-cta" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free call</a>
 </header>
 
@@ -343,12 +395,12 @@
   <div class="hero-text-col">
     <div class="photo-frame hero-photo-sm"><img src="alison.jpg" alt="" width="76" height="76"/></div>
     <div class="hero-eyebrow">AI career pivot coach</div>
-    <h1 class="hero-h1">I made the pivot into AI. <span class="gold">I'll help you make yours.</span></h1>
+    <h1 class="hero-h1">I made the pivot into AI. <span class="gold">I'll help you make yours</span><span class="role-line" aria-hidden="true">to <b id="role">strategy &amp; ops</b></span></h1>
     <p class="hero-desc">P&amp;G sales to BCG to AI, with no CS degree.</p>
     <div class="cta-row">
       <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
     </div>
-    <p class="cta-note">Free, 15 minutes, no prep needed.</p>
+    <p class="cta-note">Free, 15 minutes, no prep needed. <button class="pause" id="pause" type="button" hidden>Pause the headline</button></p>
   </div>
 </section>
 
@@ -361,23 +413,17 @@
   </ul>
 </section>
 
-<!-- IS THIS YOU -->
-<section class="section reveal" id="fit">
-  <div class="inner">
-    <h2 class="section-title">Is this you?</h2>
-    <div class="fit-grid">
-      <div class="fit-card"><p>You're good at your job, and you can see AI changing it.</p></div>
-      <div class="fit-card"><p>You've looked at AI roles and can't tell which one fits your background.</p></div>
-      <div class="fit-card"><p>You don't code, and you assume that rules you out.</p></div>
-    </div>
-    <p class="fit-close">It doesn't. Most of the work in AI right now is figuring out where it fits and getting it to ship. If you've done hard things in sales, consulting, ops, or strategy, you already have more of the background than you think. We'll figure out which role, then how to get it.</p>
-  </div>
-</section>
-
 <!-- RESULTS -->
-<section class="section testimonials reveal" id="results">
+<section class="section reveal" id="results">
   <div class="inner">
     <h2 class="section-title">Results</h2>
+    <!-- Teaser for /teardown -->
+    <div class="ts"><div><div class="case-label">Résumé teardown</div><p class="case-move">She didn't need new experience. She needed better questions.</p>
+      <p class="t">A seven-figure win was sitting in her third bullet. A few questions later, it was the first thing you read.</p>
+      <a class="btn-primary" href="/teardown">See the teardown</a></div>
+      <div class="mini"><div class="x">Ran an A/B test on [...]; leadership approved expansion...</div>
+      <div class="q"><img src="alison.jpg" alt=""/>What exactly did you do?</div>
+      <div class="y"><mark class="r">Identified seven-figure annual savings</mark> <mark class="m">through A/B testing</mark> <mark class="h">by analyzing customer feedback, designing the experiment...</mark></div></div></div>
     <!-- Jason's card: confirm his OK before merging. Quote is from his Leland review. -->
     <div class="case-card">
       <div>
@@ -389,13 +435,6 @@
         <figure class="quote-card"><blockquote class="quote-text">&ldquo;She didn't just reformat [my r&eacute;sum&eacute;]. She asked what I actually wanted, then worked backward from there. I walked out of our sessions knowing exactly what I'd say and why.&rdquo;</blockquote><figcaption class="quote-who">Jason B.</figcaption></figure>
       </div>
     </div>
-    <!-- Teaser for /teardown -->
-    <div class="ts"><div><div class="case-label">Résumé teardown</div><p class="case-move">She didn't need new experience. She needed better questions.</p>
-      <p class="t">A seven-figure win was sitting in her third bullet. A few questions later, it was the first thing you read.</p>
-      <a class="btn-primary" href="/teardown">See the teardown</a></div>
-      <div class="mini"><div class="x">Ran an A/B test on [...]; leadership approved expansion...</div>
-      <div class="q"><img src="alison.jpg" alt=""/>What exactly did you do?</div>
-      <div class="y"><mark class="r">Identified seven-figure annual savings</mark> <mark class="m">through A/B testing</mark> <mark class="h">by analyzing customer feedback, designing the experiment...</mark></div></div></div>
     <p class="rating"><span class="stars" aria-hidden="true">★★★★★</span><a href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">5.0 from 7 reviews on Leland</a></p>
     <p class="rating-sub">5.0 for knowledge, value, responsiveness, and supportiveness</p>
     <div class="quote-grid quote-grid-3">
@@ -403,6 +442,33 @@
       <figure class="quote-card"><blockquote class="quote-text">&ldquo;She very quickly understood my personal situation and aspirations as well as career planning traps that can commonly happen from operating from FOMO rather than intentional design.&rdquo;</blockquote><figcaption class="quote-who">Rishi S.</figcaption></figure>
       <figure class="quote-card"><blockquote class="quote-text">&ldquo;Her guidance was direct and practical, yet delivered in a way that felt very personal and warm. Even in a relatively short setting, I walked away with more clarity and a better sense of direction.&rdquo;</blockquote><figcaption class="quote-who">Yannick R.</figcaption></figure>
     </div>
+    <div class="heard">
+      <h3>Said out loud, mid-session</h3>
+      <div class="hs">
+        <blockquote class="hq w d">&ldquo;It went really well because of your help... every appendix you suggested me to add, we ended up using that... You just saw it coming.&rdquo;<cite>After a case interview</cite></blockquote>
+        <blockquote class="hq w">&ldquo;Workshopping with you helped so much... [it] made me realize some of the gaps I didn't realize before.&rdquo;<cite>Interview prep</cite></blockquote>
+        <blockquote class="hq g">&ldquo;Definitely a lot stronger, and [I] sound more confident than what I originally had prepped.&rdquo;<cite>On the elevator pitch</cite></blockquote>
+        <blockquote class="hq">&ldquo;I think you prepped me really well.&rdquo;<cite>After making it to the next round</cite></blockquote>
+        <blockquote class="hq d">&ldquo;I really wanted to find someone who... has the AI experience, but is also like growth focused.&rdquo;<cite>On choosing a coach</cite></blockquote>
+      </div>
+      <p class="hs-note">Real quotes from coaching sessions, trimmed for length.</p>
+    </div>
+    <div class="flow"><a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a><span>You bring the r&eacute;sum&eacute;. I'll bring the questions.</span></div>
+  </div>
+</section>
+
+<!-- YOU MIGHT BE -->
+<section class="section might reveal" id="might">
+  <div class="inner">
+    <span id="fit"></span><h2 class="section-title">You might be...</h2>
+    <p class="coach-intro">Not coding doesn't rule you out. Most of the work in AI right now is figuring out where it fits and getting it to ship.</p>
+    <div class="mb">
+      <article class="mb-card"><div class="mb-top"><small>a</small><h3>Consultant</h3><p>You walk into a mess, work out what's broken, and get a room of people to agree on it. Lately every slide says AI, and you'd rather be the one making it work.</p></div>
+        <div class="mb-bot"><p>In AI, that's called</p><ul><li><strong>Deployment strategist</strong>Same mess, but you stay until it works.</li><li><strong>Enablement lead</strong>You get people to use the thing.</li><li><strong>Partnerships lead</strong>You already know how to run the relationship.</li></ul></div></article>
+      <article class="mb-card"><div class="mb-top"><small>an</small><h3>Analyst</h3><p>You take data nobody wants to look at and turn it into a decision somebody makes. You also have eleven tabs of AI jobs open, and every title sounds made up.</p></div>
+        <div class="mb-bot"><p>In AI, that's called</p><ul><li><strong>Strategy &amp; ops</strong>You find the number, then fix what's behind it.</li><li><strong>Product manager</strong>You decide what gets built, and you can back it up.</li><li><strong>Forward-deployed engineer</strong>For when you like building it yourself.</li></ul></div></article>
+    </div>
+    <div class="flow"><a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a><span>Not on the list? Tell me what you do now.</span></div>
   </div>
 </section>
 
@@ -410,11 +476,6 @@
 <section class="section receipts reveal" id="coaching">
   <div class="inner">
     <h2 class="section-title">How it works</h2>
-    <ol class="steps">
-      <li class="step"><h3>Free 15-min call</h3><p>Tell me where you are and where you want to be. I'll tell you honestly whether I can help.</p></li>
-      <li class="step"><h3>A 1-hour session</h3><p>Where most people start. We work on whatever matters most: which role, your story, your r&eacute;sum&eacute;, or an interview.</p></li>
-      <li class="step"><h3>Go further if it helps</h3><p>Book more hours as you need them, or one of the packages below.</p></li>
-    </ol>
     <p class="coach-intro">It's flexible. Most people start with a 1-hour session and decide from there. You can book 30 minutes, but for a pivot I don't recommend it.</p>
     <div class="offer-grid">
       <article class="offer-card">
@@ -452,7 +513,7 @@
         <div class="offer-label">You'll leave with</div>
         <ul class="offer-list">
           <li>A clear target role and company list</li>
-          <li>Your r&eacute;sum&eacute; and LinkedIn rewritten for the move</li>
+          <li>Your r&eacute;sum&eacute; and LinkedIn, rebuilt together</li>
           <li>Outreach templates, a company tracker, and how to use AI in your search</li>
           <li>Your pivot story, practiced out loud</li>
         </ul>
@@ -467,6 +528,15 @@
       </div>
       <a class="btn-primary" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free 15-min call</a>
     </div>
+  </div>
+</section>
+
+<!-- NOT FOR YOU -->
+<section class="section nope reveal" id="not-for-you">
+  <div class="inner" style="max-width:900px">
+    <h2 class="section-title">This isn't for you if...</h2>
+    <ul><li><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M7 7l16 16M23 7L7 23"/></svg>You want someone to sugarcoat it.</li><li><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M7 7l16 16M23 7L7 23"/></svg>You want someone to do it for you.</li><li><svg viewBox="0 0 30 30" fill="none" aria-hidden="true"><path d="M7 7l16 16M23 7L7 23"/></svg>You're not willing to ask yourself the hard questions.</li></ul>
+    <p>Still here? Good. We'll get along.</p>
   </div>
 </section>
 
@@ -492,12 +562,12 @@
 <!-- FAQ -->
 <section class="section faq reveal" id="faq">
   <div class="inner">
-    <h2 class="section-title">Questions</h2>
+    <h2 class="section-title">FAQs</h2>
     <details><summary>Do I need to be technical?</summary><p>No. I'm not. Most AI roles need people who understand the business and can get things shipped. If you want to build, I'll show you how to start in the tools you already use.</p></details>
-    <details><summary>Is this for my company or team?</summary><p>No. This is 1:1 coaching for individuals managing their own careers. I don't consult for companies.</p></details>
     <details><summary>What happens on the free call?</summary><p>Fifteen minutes. You tell me where you are and what you want. I'll tell you honestly whether I can help and which option fits. No pitch if it's not a fit.</p></details>
     <details><summary>Can I book 30 minutes?</summary><p>Yes, but for a pivot I don't recommend it. An hour gives us time to get past the first question to the real one.</p></details>
-    <details><summary>Why book through Leland?</summary><p>Leland handles scheduling and payment, and it's where my reviews live.</p></details>
+    <details><summary>Why book through Leland?</summary><p>Leland handles scheduling and payment.</p></details>
+    <details><summary>Is this for my company or team?</summary><p>No. This is 1:1 coaching for individuals managing their own careers. I don't consult for companies.</p></details>
   </div>
 </section>
 
@@ -519,7 +589,6 @@
   <div class="footer-links">
     <a href="mailto:lee.alisonnicole@gmail.com">Email</a>
     <a href="https://www.linkedin.com/in/alison-lee/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="https://www.instagram.com/alisonnicolelee/" target="_blank" rel="noopener">Instagram</a>
   </div>
   <p class="footer-copy">© 2026 Alison Nicole Lee</p>
 </footer>
@@ -529,6 +598,27 @@
 
 <script>
   (function(){
+    // Rotating role in the headline
+    var roles = ['strategy & ops','deployment strategist','product manager','enablement lead','partnerships lead'];
+    var el = document.getElementById('role'), btn = document.getElementById('pause'), n = 0, timer;
+    function next(){ n = (n + 1) % roles.length; el.textContent = roles[n]; el.classList.remove('in'); void el.offsetWidth; el.classList.add('in'); }
+    function start(){ timer = setInterval(next, 2200); btn.textContent = 'Pause the headline'; }
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches){
+      btn.hidden = false; start();
+      btn.addEventListener('click', function(){ if (timer){ clearInterval(timer); timer = null; btn.textContent = 'Play the headline'; } else start(); });
+    }
+
+    // Highlight the section you're in
+    var links = [].slice.call(document.querySelectorAll('#nav a')), cur;
+    function spy(){
+      var hit = null;
+      links.forEach(function(a){ if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) hit = a; });
+      if (hit === cur) return; cur = hit;
+      links.forEach(function(a){ a.classList.toggle('on', a === hit); });
+      if (hit){ var bar = hit.closest('nav'); bar.scrollTo({left: hit.offsetLeft - 40}); }
+    }
+    addEventListener('scroll', spy, {passive:true}); spy();
+
     if (!('IntersectionObserver' in window)) return;
 
     // Scroll reveal for sections below the hero
