@@ -99,7 +99,20 @@
   .footer-copy{font-size:.8rem;color:var(--ink-soft)}
 
   *{min-width:0}
-  @media(max-width:900px){.site-header{padding:.5rem 1rem}.section{padding:3.5rem 1rem}.footer{padding:2.5rem 1rem}}
+  /* SECTION NAV: same menu as the homepage */
+  .nav{display:flex;gap:.25rem;list-style:none}
+  .nav li{flex:none}
+  .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;font-size:.95rem;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
+  .nav a:hover{color:var(--lav-dark)}
+  .nav a.on{color:var(--lav-dark);font-weight:600;border-color:var(--gold)}
+  @media(min-width:901px) and (max-width:1080px){.site-header{padding-left:1.5rem;padding-right:1.5rem}.nav{gap:0}.nav a{padding:0 .6rem}}
+  .back{display:inline-flex;align-items:center;min-height:44px;margin:-1rem 0 .75rem;font-size:1rem;font-weight:500;color:var(--lav-dark);text-decoration:none}
+  .back:hover{text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:900px){
+    .site-header{padding:.5rem 1rem 0;flex-wrap:wrap;gap:0 1rem}
+    .site-header nav{order:3;flex:1 0 100%;overflow-x:auto;margin:0 -1rem;padding:0 .4rem;scrollbar-width:none}
+  }
+  @media(max-width:900px){.section{padding:3.5rem 1rem}.footer{padding:2.5rem 1rem}}
 
 /* TEARDOWN */
 .td-top{padding:3.5rem 3rem 2.25rem}
@@ -182,11 +195,15 @@ mark{color:var(--ink);padding:.12em .28em;border-radius:4px;-webkit-box-decorati
 
 <header class="site-header">
   <a class="header-name" href="/">Alison Nicole Lee</a>
+  <nav aria-label="Sections"><ul class="nav" id="nav">
+    <li><a href="/#results">Results</a></li><li><a class="on" aria-current="page" href="/teardown">Teardown</a></li><li><a href="/#might">Who it's for</a></li><li><a href="/#coaching">How it works</a></li><li><a href="/#path">Why me</a></li><li><a href="/#faq">FAQs</a></li>
+  </ul></nav>
   <a class="btn-primary header-cta" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free call</a>
 </header>
 
 <main>
 <section class="td-top"><div class="inner" style="max-width:1200px">
+<a class="back" href="/#results">&larr;&nbsp;Back to results</a>
 <div class="hero-eyebrow">Résumé teardown</div>
 <h1 class="td-h1">She didn't need new experience. <i>She needed better questions.</i></h1>
 <p class="td-who">A product manager at a big company had a seven-figure win sitting in the third bullet of her résumé. Here's how we got it to the top.</p>

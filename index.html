@@ -284,9 +284,11 @@
 
   /* SECTION NAV: follows you down the page */
   .nav{display:flex;gap:.25rem;list-style:none}
+  .nav li{flex:none}
   .nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 .8rem;font-size:.95rem;font-weight:500;color:var(--ink-soft);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent}
   .nav a:hover{color:var(--lav-dark)}
   .nav a.on{color:var(--lav-dark);font-weight:600;border-color:var(--gold)}
+  @media(min-width:901px) and (max-width:1080px){.site-header{padding-left:1.5rem;padding-right:1.5rem}.nav{gap:0}.nav a{padding:0 .6rem}}
 
   /* ROTATING ROLE */
   .role-line{display:block;color:var(--lav-dark);font-size:.82em;font-weight:400;font-style:italic;line-height:1.2;margin-top:.12em;white-space:nowrap}
@@ -402,7 +404,7 @@
 <header class="site-header">
   <a class="header-name" href="/">Alison Nicole Lee</a>
   <nav aria-label="Sections"><ul class="nav" id="nav">
-    <li><a href="#results">Results</a></li><li><a href="#might">Who it's for</a></li><li><a href="#coaching">How it works</a></li><li><a href="#path">Why me</a></li><li><a href="#faq">FAQs</a></li>
+    <li><a href="#results">Results</a></li><li><a href="/teardown">Teardown</a></li><li><a href="#might">Who it's for</a></li><li><a href="#coaching">How it works</a></li><li><a href="#path">Why me</a></li><li><a href="#faq">FAQs</a></li>
   </ul></nav>
   <a class="btn-primary header-cta" href="https://www.joinleland.com/alison-lee?referralCode=alison-lee&amp;referralType=1" target="_blank" rel="noopener">Book a free call</a>
 </header>
@@ -633,7 +635,7 @@
     }
 
     // Highlight the section you're in
-    var links = [].slice.call(document.querySelectorAll('#nav a')), cur;
+    var links = [].slice.call(document.querySelectorAll('#nav a[href^="#"]')), cur;
     function spy(){
       var hit = null;
       links.forEach(function(a){ if (document.querySelector(a.hash).getBoundingClientRect().top < innerHeight * .4) hit = a; });
